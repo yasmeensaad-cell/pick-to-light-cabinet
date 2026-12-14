@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "Yasmine Saad",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-neopixel-matrix",
+      "id": "strip",
+      "top": -130,
+      "left": 20,
+      "attrs": { "rows": "1", "cols": "10", "layout": "parallel", "pixelate": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_ok",
+      "top": 230,
+      "left": -130,
+      "attrs": { "color": "green", "label": "Badge OK" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_wrong",
+      "top": 290,
+      "left": -130,
+      "attrs": { "color": "red", "label": "Mauvais badge" }
+    },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 230, "left": 150, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:4", "strip:DIN", "green", [] ],
+    [ "esp:5V", "strip:VCC", "red", [] ],
+    [ "esp:GND.2", "strip:GND", "black", [] ],
+    [ "btn_ok:1.l", "esp:13", "green", [] ],
+    [ "btn_ok:2.l", "esp:GND.1", "black", [] ],
+    [ "btn_wrong:1.l", "esp:14", "red", [] ],
+    [ "btn_wrong:2.l", "esp:GND.1", "black", [] ],
+    [ "bz1:1", "esp:GND.1", "black", [] ],
+    [ "bz1:2", "esp:27", "orange", [] ]
+  ],
+  "dependencies": {}
+}
